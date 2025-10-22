@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    
+    <link rel="stylesheet" href="selec.css">
+    <title>Selectores CSS - Ejemplos Prácticos</title>
+    <style>
+     </style>
+</head>
+<body>
+    <h1>Selectores CSS - Ejemplos Prácticos</h1>
+    
+    <div class="seccion">
+        <h2>1.3.4 Selectores Agrupados</h2>
+        <div class="explicacion">
+            <strong>Explicación:</strong> Aplican el mismo estilo a múltiples elementos separados por comas.
+        </div>
+        <div class="codigo">h1, h2, h3, .titulo { font-family: Arial; color: #2c3e50; }</div>
+        <div class="ejemplo">
+            <h3>Este es un h3</h3>
+            <p class="titulo">Este es un p con clase "titulo"</p>
+            <p>Este párrafo normal no está seleccionado</p>
+        </div>
+    </div>
+    
+    <div class="seccion">
+        <h2>1.3.5 Selectores Descendientes</h2>
+        
+        <div class="explicacion">
+            <strong>Hijo Directo:</strong> Selecciona elementos que son hijos directos de otro elemento.
+        </div>
+        <div class="codigo">.contenedor > p { background-color: #e8f4f8; }</div>
+        <div class="ejemplo">
+            <div class="contenedor">
+                <p>Párrafo hijo directo del div (SÍ seleccionado)</p>
+                <section>
+                    <p>Párrafo nieto del div (NO seleccionado)</p>
+                </section>
+            </div>
+        </div>
+        
+        <div class="explicacion">
+            <strong>Hermano siguiente (+):</strong> Selecciona el primer elemento que es hermano siguiente inmediato.
+        </div>
+        <div class="codigo">.subtitulo + p { font-weight: bold; color: #e74c3c; }</div>
+        <div class="ejemplo">
+            <h3 class="subtitulo">Subtítulo</h3>
+            <p>Párrafo hermano siguiente inmediato (SÍ seleccionado)</p>
+            <p>Otro párrafo (NO seleccionado)</p>
+        </div>
+        
+        <div class="explicacion">
+            <strong>Hermanos siguientes (~):</strong> Selecciona todos los elementos hermanos que siguen.
+        </div>
+        <div class="codigo">.hermano-base ~ p { font-style: italic; color: #27ae60; }</div>
+        <div class="ejemplo">
+            <h3 class="hermano-base">Elemento base</h3>
+            <div>Un div intermedio</div>
+            <p>Primer párrafo hermano (SÍ seleccionado)</p>
+            <p>Segundo párrafo hermano (SÍ seleccionado)</p>
+        </div>
+    </div>
+    
+    <div class="seccion">
+        <h2>1.3.6 Selectores de Atributo</h2>
+        
+        <div class="explicacion">
+            <strong>Selectores de Atributo valor:</strong> Selecciona elementos con un atributo que tiene un valor exacto.
+        </div>
+        <div class="codigo">input[type="email"] { border: 2px solid #9b59b6; }</div>
+        <div class="ejemplo">
+            <input type="text" placeholder="Campo de texto">
+            <input type="email" placeholder="Campo de email (SÍ seleccionado)">
+            <input type="password" placeholder="Campo de contraseña">
+        </div>
+        
+        <div class="explicacion">
+            <strong>Selectores de Atributo:</strong> Selecciona elementos que tienen un atributo específico, sin importar su valor.
+        </div>
+        <div class="codigo">[required] { border: 2px solid #e74c3c; }</div>
+        <div class="ejemplo">
+            <input type="text" placeholder="Campo opcional">
+            <input type="text" placeholder="Campo requerido" required>
+            <input type="email" placeholder="Email requerido" required>
+        </div>
+        
+        <div class="explicacion">
+            <strong>Empieza con [atributo^="valor"]:</strong> Selecciona elementos cuyo atributo comienza con un valor específico.
+        </div>
+        <div class="codigo">a[href^="http"] { color: #2980b9; font-weight: bold; }</div>
+        <div class="ejemplo">
+            <p><a href="http://www.ejemplo.com">Enlace HTTP (SÍ seleccionado)</a></p>
+            <p><a href="https://www.seguro.com">Enlace HTTPS (SÍ seleccionado)</a></p>
+            <p><a href="/pagina-local.html">Enlace local (NO seleccionado)</a></p>
+        </div>
+        
+        <div class="explicacion">
+            <strong>Termina con [atributo$="valor"]:</strong> Selecciona elementos cuyo atributo termina con un valor específico.
+        </div>
+        <div class="codigo">a[href$=".pdf"]::after { content: " 📄"; }</div>
+        <div class="ejemplo">
+            <p><a href="documento.pdf">Documento PDF (SÍ seleccionado)</a></p>
+            <p><a href="imagen.jpg">Imagen JPG (NO seleccionado)</a></p>
+            <p><a href="presentacion.pdf">Presentación PDF (SÍ seleccionado)</a></p>
+        </div>
+        
+        <div class="explicacion">
+            <strong>Contiene [atributo*="valor"]:</strong> Selecciona elementos cuyo atributo contiene un valor específico en cualquier parte.
+        </div>
+        <div class="codigo">a[href*="ejemplo"] { background-color: #fff3cd; }</div>
+        <div class="ejemplo">
+            <p><a href="http://www.ejemplo.com">www.ejemplo.com (SÍ seleccionado)</a></p>
+            <p><a href="http://mi-ejemplo.com">mi-ejemplo.com (SÍ seleccionado)</a></p>
+            <p><a href="http://otro-sitio.com">otro-sitio.com (NO seleccionado)</a></p>
+        </div>
+        
+        <div class="explicacion">
+            <strong>Contiene (separado por espacios) [atributo~="valor"]:</strong> Selecciona elementos cuyo atributo contiene un valor específico como una palabra completa.
+        </div>
+        <div class="codigo">span[class~="resaltado"] { background-color: #ffeb3b; }</div>
+        <div class="ejemplo">
+            <p>Texto normal <span class="resaltado">texto resaltado (SÍ seleccionado)</span> más texto.</p>
+            <p>Texto <span class="muy-resaltado">muy-resaltado (NO seleccionado)</span> más texto.</p>
+            <p>Texto <span class="resaltado importante">resaltado importante (SÍ seleccionado)</span> más texto.</p>
+        </div>
+        
+        <div class="explicacion">
+            <strong>Empieza con (más un guion) [atributo|="valor"]:</strong> Selecciona elementos cuyo atributo comienza con un valor específico, seguido opcionalmente por un guion.
+        </div>
+        <div class="codigo">[lang|="en"] { font-style: italic; color: #7d3c98; }</div>
+        <div class="ejemplo">
+            <p lang="en">Texto en inglés (SÍ seleccionado)</p>
+            <p lang="en-US">Texto en inglés americano (SÍ seleccionado)</p>
+            <p lang="es">Texto en español (NO seleccionado)</p>
+            <p lang="english">Texto con lang="english" (NO seleccionado)</p>
+        </div>
+    </div>
+</body>
+</html>

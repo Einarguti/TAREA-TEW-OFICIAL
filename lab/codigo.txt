@@ -1,0 +1,263 @@
+/* 1.3.4 Selectores Agrupados */
+        h1, h2, h3, .titulo {
+            font-family: Arial, sans-serif;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        /* 1.3.5 Selectores Descendientes */
+        /* Hijo Directo */
+        .contenedor > p {
+            background-color: #e8f4f8;
+            padding: 10px;
+            border-left: 3px solid #3498db;
+        }
+
+        /* Hermano siguiente (+) */
+        .subtitulo + p {
+            font-weight: bold;
+            color: #e74c3c;
+            background-color: #fdedec;
+            padding: 5px;
+        }
+
+        /* Hermanos siguientes (~) */
+        .hermano-base ~ p {
+            font-style: italic;
+            color: #27ae60;
+            background-color: #eafaf1;
+            margin-left: 20px;
+        }
+
+        /* 1.3.6 Selectores de Atributo */
+        /* Sencillos - Selectores de Atributo valor */
+        input[type="email"] {
+            border: 2px solid #9b59b6;
+            padding: 8px;
+            width: 200px;
+        }
+
+        /* Sencillos - Selectores de Atributo */
+        [required] {
+            border: 2px solid #e74c3c;
+            background-color: #fdf2f2;
+        }
+
+        /* Con comodín - Empieza con */
+        a[href^="http"] {
+            color: #2980b9;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Con comodín - Termina con */
+        a[href$=".pdf"]::after {
+            content: " 📄";
+        }
+
+        /* Con comodín - Contiene */
+        a[href*="ejemplo"] {
+            background-color: #fff3cd;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+
+        /* Con comodín - Contiene (separado por espacios) */
+        span[class~="resaltado"] {
+            background-color: #ffeb3b;
+            padding: 2px 5px;
+            font-weight: bold;
+        }
+
+        /* Con comodín - Empieza con (más un guion) */
+        [lang|="en"] {
+            font-style: italic;
+            color: #7d3c98;
+            border-left: 2px solid #7d3c98;
+            padding-left: 10px;
+        }
+
+        /* Estilos generales */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        
+        .seccion {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .seccion h2 {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        .ejemplo {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        
+        .codigo {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+        
+        .explicacion {
+            background-color: #e8f4f8;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+
+
+
+
+
+
+
+/* SELECTORES AGRUPADOS */
+h1, h2, h3, .titulo {
+  font-family: Arial, sans-serif;
+  color: deepskyblue; /* Color de texto */
+  margin-bottom: 10px;
+}
+
+/* SELECTORES DESCENDIENTES */
+/* Hijo Directo */
+.contenedor > p {
+  background-color: lightblue; /* Color de fondo */
+  padding: 10px;
+  border-left: 3px solid blue; /* Color del borde */
+}
+
+/* Hermano siguiente (+) */
+.subtitulo + p {
+  font-weight: bold;
+  color: tomato; /* Color de texto */
+  background-color: lightgray; /* Color de fondo */
+  padding: 5px;
+}
+
+/* Hermanos siguientes (~) */
+.hermano-base ~ p {
+  font-style: italic;
+  color: green; /* Color de texto */
+  background-color: lightgreen; /* Color de fondo */
+  margin-left: 20px;
+}
+
+/* SELECTORES DE ATRIBUTO */
+/* Sencillos - Selectores de Atributo valor */
+input[type="email"] {
+  border: 2px solid purple; /* Color del borde */
+  padding: 8px;
+  width: 200px;
+}
+
+/* Sencillos - Selectores de Atributo */
+[required] {
+  border: 2px solid red; /* Color del borde */
+  background-color: pink; /* Color de fondo */
+}
+
+/* Con comodín - Empieza con */
+a[href^="http"] {
+  color: blue; /* Color de texto */
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Con comodín - Termina con */
+a[href$=".pdf"]::after {
+  content: " ";
+  color: green; /* Color del texto agregado */
+}
+
+/* Con comodín - Contiene */
+a[href*="ejemplo"] {
+  background-color: yellow; /* Color de fondo */
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+
+/* Con comodín - Contiene (separado por espacios) */
+span[class~="resaltado"] {
+  background-color: orange; /* Color de fondo */
+  padding: 2px 5px;
+  font-weight: bold;
+}
+
+/* Con comodín - Empieza con (más un guion) */
+[lang|="en"] {
+  font-style: italic;
+  color: gray; /* Color de texto */
+  border-left: 2px solid gray; /* Color del borde */
+  padding-left: 10px;
+}
+
+/* ESTILOS GENERALES */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  margin: 0;
+  padding: 20px;
+  background-color: #f9f9f9; /* Color de fondo */
+  color: black; /* Color de texto */
+}
+
+.seccion {
+  background-color: white; /* Color de fondo */
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.seccion h2 {
+  border-bottom: 2px solid lightgray; /* Color del borde */
+  padding-bottom: 10px;
+  margin-top: 0;
+}
+
+.ejemplo {
+  background-color: lightgray; /* Color de fondo */
+  padding: 15px;
+  border-radius: 5px;
+  margin: 10px 0;
+}
+
+.codigo {
+  background-color: black; /* Color de fondo */
+  color: white; /* Color de texto */
+  padding: 10px;
+  border-radius: 5px;
+  font-family: monospace;
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.explicacion {
+  background-color: lightblue; /* Color de fondo */
+  padding: 10px;
+  border-radius: 5px;
+  margin: 10px 0;
+  font-size: 14px;
+}
